@@ -37,8 +37,11 @@
 *.out
 *.app
 
-# debug information files
-*.dwo
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
 
 # data files, etc. in /valleyline/
 /valleyline/mace_mp_large-0.0001-*
@@ -47,4 +50,7 @@
 /valleyline/*.log
 /valleyline/bto*.py
 /valleyline/latex/sphere.eps
+/valleyline/latex/sphere.pdf
+/valleyline/latex/Nishimatsu_T.pdf
+/valleyline/latex/Nishimatsu_TNotes.bib
 .DS_Store

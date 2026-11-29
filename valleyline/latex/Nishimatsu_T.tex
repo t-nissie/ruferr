@@ -1,0 +1,86 @@
+%%%TakeshiNishimatsuFerro2027.tex%%%
+%%
+\documentclass[12pt,letter]{article}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{amsmath}
+
+\setlength{\oddsidemargin}{-4mm}
+\setlength{\topmargin}{-18mm}
+\setlength{\textwidth}{174mm}
+\setlength{\textheight}{240mm}
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+  {\large \bf Valley Lines on the Potential Energy Surface around the Centrosymmetric Cubic Structure of
+    Ferroelectric Perovskite Oxides for Machine-Learning Interatomic Potentials}
+
+  Takeshi Nishimatsu, no affiliation, \texttt{t\_nissie@yahoo.co.jp}
+\end{center}
+
+While machine-learning interatomic potentials (MLIPs) are gaining popularity,
+it is not immediately clear whether they are suitable for ferroelectric oxides like BaTiO$_3$.
+Ideally, one would evaluate an MLIP by performing heating-up and cooling-down molecular dynamics (MD) simulations of
+BaTiO$_3$ to determine its three phase-transition temperatures and
+temperature dependence of its lattice constants.
+However, such MD simulations with a large supercell ($8\times8\times8$ unit cells with 2,560 atoms, for example)
+are highly time-consuming, even when accelerated by GPUs.
+In this work, we implement the
+``valley line method''\cite{Hashimoto:N:M:K:S:I:JJAP:43:p6785-6792:2004,Nishimatsu.PhysRevB.82.134106}
+using the Atomic Simulation Environment (\texttt{ASE}) Python library\cite{Hjorth:Larsen:2017}.
+This implementation can automatically visualize the potential energy surface (PES) around the centrosymmetric cubic structure
+along three distinct directions ($[001]$, $[110]$, and $[111]$) of distortions of ferroelectric perovskite oxides,
+enabling a quick preliminary assessment of an MLIP's applicability.
+
+From the centrosymmetric cubic perovskite $AB\text{O}_3$,
+let us define displacements $v_{\alpha}^{\tau}$
+of atoms $\tau$ (=$A$, $B$, O$_\text{I}$, O$_\text{II}$, O$_\text{III}$)
+in the Cartesian directions of $\alpha (=x,y,z)$.
+To trace the valley lines on PES, we perform atomic-structural optimization on a
+sphere of constant radius $u=|\bm{v}|$ over a range of $u$ as depicted in Fig.~\ref{fig:sphere}.
+Our implementation is available at\\
+\texttt{https://github.com/t-nissie/ruferr/tree/main/valleyline/}\,,
+which inherits the \texttt{BFGS}\\ \texttt{class} in \texttt{ASE}.
+%\texttt{https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref\_type=heads}\,.
+
+Calculated valley lines for BaTiO$_3$ using the MACE-MP-0 MLIP\cite{MACE2026} (2024-01-07-mace-128-L2\_epoch-199.model)
+without and with D3 van der Waals correction\cite{GrimmeD3BJ2011} as implemented in the
+\texttt{torch-dftd} Python package
+are plotted in the upper panels of Fig.~\ref{fig:valley}.
+Normalized displacements for $[001]$ distortion that depends on $u$ are also plotted in the bottom panels.
+Without the D3 correction, the double wells seem too deep to reproduce
+the experimentally observed three structure phase transitions of BaTiO$_3$
+because the MLIP is trained on PBE-type GGA first-principles calculations\cite{Nishimatsu.PhysRevB.82.134106}.
+Meanwhile, with the D3 correction, the double wells become shallower,
+which may improve the reproduction of the phase transitions of BaTiO$_3$ using PBE-based MLIPs.
+% Bibliography Start
+\bibliographystyle{jjap}
+\bibliography{ferroelectrics}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=55mm]{sphere}
+    \caption{Schematic illustration of
+    the iterative optimization on a constant-$u$ sphere from the displacement vector
+    $\bm{v}_i$ at the $i$-th iteration to
+    $\bm{v}_{i+1}$ at the $(i+1)$-th iteration.
+    $\bm{d}_\text{BFGS}$ is the step vector suggested by the original BFGS optimization method.
+    Instead, we use $\bm{d}$, obtained by projecting $\bm{d}_\text{BFGS}$ onto the
+    plane perpendicular to $\bm{v}_i$, to determine $\bm{v}_{i+1} = \bm{v}_i + \bm{d}$.
+    $\bm{v}_{i+1}$ is then slightly rescaled to fit onto the sphere.}
+  \label{fig:sphere}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=82mm]{normal}
+  \includegraphics[width=82mm]{disper}
+  \caption{Calculated valley lines for BaTiO$_3$ using the MACE-MP-0 MLIP\cite{MACE2026}
+    (\texttt{2024-01-07-mace-128-L2\_epoch-199.model})
+    without (left) and with (right) the D3 van der Waals correction\cite{GrimmeD3BJ2011} (upper panels).
+    Normalized atomic displacements for the $[001]$ distortion are also plotted as functions of $u$ (bottom panels).}
+  \label{fig:valley}
+\end{figure}
+\end{document}
