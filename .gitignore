@@ -41,6 +41,10 @@
 *.dwo
 
 # data files, etc. in /valleyline/
+/valleyline/mace_mp_large-0.0001-*
+/valleyline/perovskite-valley-line.*
 /valleyline/*.dat
 /valleyline/*.log
 /valleyline/bto*.py
+/valleyline/latex/sphere.eps
+.DS_Store

@@ -58,11 +58,15 @@ class valleyLineBFGS(BFGS):
     def gradient_converged(self, gradient):
         e=self.optimizable.get_value()
         if self.nsteps == 0:
+            self.counter=0
             self.last_e=e
         else:
-            if abs(self.last_e-e)<=0.0005:
-                return True
+            if abs(self.last_e-e)<0.0001:
+                self.counter+=1
+                if self.counter>2:
+                    return True
             else:
+                self.counter=0
                 self.last_e=e
         return False
 
@@ -113,7 +117,7 @@ atoms = Atoms(
     cell=cell,
     pbc=True
 )
-atoms.calc = mace_mp(model='large') # 2024-01-07-mace-128-L2_epoch-199.model
+atoms.calc = mace_mp(model='large', dispersion=True) # 2024-01-07-mace-128-L2_epoch-199.model
 
 # 2. Display initial energy
 initial_energy = atoms.get_potential_energy()
