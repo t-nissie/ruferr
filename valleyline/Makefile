@@ -1,6 +1,11 @@
 #-*-Makefile-*-
 ##
-all:
+all: README.html
+
+%.html: %.ulmul
+	ulmul2html5 -s style.css -n 'Takeshi Nishimatsu' $< > $@
+
+bto.dat:
 	./bto.sh
 
 clean:
