@@ -1,5 +1,6 @@
-= Valley Lines on the Potential Energy Surface around the Centrosymmetric Cubic Structure of Ferroelectric Perovskite Oxides for Machine-Learning Interatomic Potentials
-== Introduction
+# Valley Lines on the Potential Energy Surface around the Centrosymmetric Cubic Structure of Ferroelectric Perovskite Oxides for Machine-Learning Interatomic Potentials
+\def\bm#1{{\boldsymbol #1}}
+## Introduction
 While machine-learning interatomic potentials (MLIPs) are gaining popularity,
 it is not immediately clear whether they are suitable for ferroelectric oxides like BaTiO$_3$.
 Ideally, one would evaluate an MLIP by performing heating-up and cooling-down molecular dynamics (MD) simulations of
@@ -14,7 +15,7 @@ This implementation can automatically visualize the potential energy surface (PE
 along three distinct directions ($[001]$, $[110]$, and $[111]$) of distortions of ferroelectric perovskite oxides,
 enabling a quick preliminary assessment of an MLIP's applicability.
 
-== Implementation
+## Implementation
 From the centrosymmetric cubic perovskite ABO$_3$,
 let us define displacements $v_{\alpha}^{\tau}$
 of atoms $\tau$ (=$A$, $B$, O$_{I}$, O$_{II}$, O$_{III}$)
@@ -37,10 +38,10 @@ https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 /Fig:sphere
 
 
-== Usage
+## Usage
 TBA.
 
-== Calculated valleylines with MACE
+## Calculated valleylines with MACE
 Calculated valley lines for BaTiO$_3$ using the MACE-MP-0 MLIP[4] (2024-01-07-mace-128-L2_epoch-199.model)
 without and with D3 van der Waals correction[5] as implemented in the
 torch-dftd Python package
@@ -61,9 +62,9 @@ without (left) and with (right) the D3 van der Waals correction[5] (upper panels
 Normalized atomic displacements for the $[001]$ distortion are also plotted as functions of $u$ (bottom panels).
 /Fig:four
 
-== References
- * 1. T. Hashimoto, T. Nishimatsu, H. Mizuseki, Y. Kawazoe, A. Sasaki and Y. Ikeda: Jpn. J. Appl. Phys. 43 (2004) 6785.
- * 2. T. Nishimatsu, M. Iwamoto, Y. Kawazoe and U. V. Waghmare: Phys. Rev. B 82 (2010) 134106.
- * 3. A. Hjorth Larsen et al.: Journal of Physics: Condensed Matter 29 (2017) 273002.
- * 4. X. Liu, K. Zeng, Z. Luo, Y. Wang, T. Zhao and Z. Xu: Journal of Applied Physics 139 (2026) 041101.
- * 5. S. Grimme, S. Ehrlich and L. Goerigk: Journal of Computational Chemistry 32 (2011) 1456.
+## References
+ 1. T. Hashimoto, T. Nishimatsu, H. Mizuseki, Y. Kawazoe, A. Sasaki and Y. Ikeda: Jpn. J. Appl. Phys. 43 (2004) 6785.
+ 2. T. Nishimatsu, M. Iwamoto, Y. Kawazoe and U. V. Waghmare: Phys. Rev. B 82 (2010) 134106.
+ 3. A. Hjorth Larsen et al.: Journal of Physics: Condensed Matter 29 (2017) 273002.
+ 4. X. Liu, K. Zeng, Z. Luo, Y. Wang, T. Zhao and Z. Xu: Journal of Applied Physics 139 (2026) 041101.
+ 5. S. Grimme, S. Ehrlich and L. Goerigk: Journal of Computational Chemistry 32 (2011) 1456.
